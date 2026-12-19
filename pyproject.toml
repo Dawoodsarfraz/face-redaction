@@ -1,0 +1,23 @@
+[project]
+name = "face-redactor"
+version = "0.1.0"
+description = "Local face redaction using a PyTorch YOLO model"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "Pillow>=11,<13",
+    "ultralytics>=8.3,<9",
+    "uvicorn[standard]>=0.34,<1",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

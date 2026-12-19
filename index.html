@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Face Redactor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Face Redactor</h1>
+  <span id="status" class="pill">Loading model…</span>
+  <p>Runs locally with your downloaded PyTorch model. Your video stays on this computer.</p>
+</header>
+
+<section class="bar">
+  <label class="btn">Choose video<input id="file" type="file" accept="video/*" hidden></label>
+  <label>Style
+    <select id="mode"><option value="pixel">Pixelate</option><option value="blur">Blur</option><option value="black">Black box</option></select>
+  </label>
+  <label>Sensitivity
+    <input id="conf" type="range" min="0.1" max="0.9" step="0.05" value="0.35"><output id="confv">0.35</output>
+  </label>
+  <button id="export" class="btn accent" disabled>Export redacted video</button>
+  <a id="dl" class="btn accent" hidden>Download</a>
+</section>
+<progress id="prog" max="1" value="0" hidden></progress>
+
+<main class="grid">
+  <figure><figcaption>Original</figcaption><video id="src" playsinline></video></figure>
+  <figure><figcaption>Redacted</figcaption><canvas id="out" width="640" height="360"></canvas></figure>
+</main>
+
+<section class="player">
+  <button id="b10" data-d="-10" title="Back 10 seconds (←)">« 10s</button>
+  <button id="prev" data-d="-0.0334" data-frame="1" title="Previous frame (,)">‹ Frame</button>
+  <button id="play" class="accent" title="Play / pause (Space)">Play</button>
+  <button id="next" data-d="0.0334" data-frame="1" title="Next frame (.)">Frame ›</button>
+  <button id="f10" data-d="10" title="Forward 10 seconds (→)">10s »</button>
+  <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+  <span id="time">0:00 / 0:00</span>
+  <select id="rate" aria-label="Speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
